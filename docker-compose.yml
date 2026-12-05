@@ -1,0 +1,60 @@
+# Полный стек для развёртывания на сервере.
+# Запуск: cp .env.example .env  &&  отредактировать секреты  &&  docker compose up -d
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cloak}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+      POSTGRES_DB: ${POSTGRES_DB:-cloak}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cloak}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      DATABASE_URL: postgres://${POSTGRES_USER:-cloak}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-cloak}
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?задайте JWT_SECRET в .env}
+      MEDIA_DIR: /data/media
+      NODE_ENV: ${NODE_ENV:-production}
+      # ICE для WebRTC-звонков (фаза 9): STUN по умолчанию + опц. свой TURN (coturn).
+      STUN_URLS: ${STUN_URLS:-stun:stun.l.google.com:19302}
+      TURN_URL: ${TURN_URL:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_PASSWORD: ${TURN_PASSWORD:-}
+    volumes:
+      - media-data:/data/media
+    ports:
+      - "${PORT:-8080}:8080"
+
+volumes:
+  db-data:
+  redis-data:
+  media-data:

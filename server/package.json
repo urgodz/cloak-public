@@ -1,0 +1,61 @@
+{
+  "name": "@cloak/server",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Zero-knowledge relay server for cloak",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:seed": "tsx src/devserve.ts",
+    "peer": "tsx src/peer.ts",
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx src/smoke.ts",
+    "e2e": "tsx src/e2e.ts",
+    "pgcheck": "tsx src/pgcheck.ts",
+    "pgcheck:real": "node --env-file=.env --import tsx src/pgcheck-real.ts",
+    "wscheck": "tsx src/wscheck.ts",
+    "mediacheck": "tsx src/mediacheck.ts",
+    "cloudcheck": "tsx src/cloudcheck.ts",
+    "usercheck": "tsx src/usercheck.ts",
+    "groupcheck": "tsx src/groupcheck.ts",
+    "pggroupcheck": "tsx src/pggroupcheck.ts",
+    "searchcheck": "tsx src/searchcheck.ts",
+    "pgsearchcheck": "tsx src/pgsearchcheck.ts",
+    "paginationcheck": "tsx src/paginationcheck.ts",
+    "pgpaginationcheck": "tsx src/pgpaginationcheck.ts",
+    "settingscheck": "tsx src/settingscheck.ts",
+    "pgsettingscheck": "tsx src/pgsettingscheck.ts",
+    "attachcheck": "tsx src/attachcheck.ts",
+    "pgattachcheck": "tsx src/pgattachcheck.ts",
+    "contactcheck": "tsx src/contactcheck.ts",
+    "pgcontactcheck": "tsx src/pgcontactcheck.ts",
+    "ratelimitcheck": "tsx src/ratelimitcheck.ts",
+    "callcheck": "tsx src/callcheck.ts",
+    "wscapcheck": "tsx src/wscapcheck.ts",
+    "cli": "tsx src/cli.ts",
+    "migrate": "tsx src/migrate.ts"
+  },
+  "dependencies": {
+    "@fastify/websocket": "^11.0.2",
+    "@node-rs/argon2": "^2.0.2",
+    "@signalapp/libsignal-client": "0.96.4",
+    "fastify": "^5.2.0",
+    "jose": "^5.10.0",
+    "otplib": "^12.0.1",
+    "pg": "^8.22.0",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.20.0",
+    "@types/ws": "^8.18.1",
+    "pg-mem": "^3.0.14",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

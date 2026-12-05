@@ -1,0 +1,22 @@
+[package]
+name = "rust_lib_cloak"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.12.0"
+# Официальный libsignal (аудированная крипта). Принцип №1: своя крипта не пишется.
+libsignal-protocol = { git = "https://github.com/signalapp/libsignal", tag = "v0.96.4" }
+rand = "0.9"          # та же версия, что у libsignal — иначе трейты Rng/CryptoRng не совпадут
+base64 = "0.22"
+anyhow = "1"
+pollster = "0.4"      # синхронно гоняем async-вызовы libsignal
+async-trait = "0.1"   # реализация трейтов сторов libsignal
+serde = { version = "1", features = ["derive"] }  # сериализация снапшота состояния
+bincode = "1"         # компактная бинарная сериализация снапшота
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
